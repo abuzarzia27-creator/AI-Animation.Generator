@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cartoon Maker</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101326;
+ color:white;
+}
+header{
+ padding:22px;
+ text-align:center;
+ background:#202443;
+}
+header h1{color:#a78bfa;margin:5px}
+.container{
+ max-width:750px;
+ margin:auto;
+ padding:20px;
+}
+.card{
+ background:#202443;
+ padding:20px;
+ border-radius:16px;
+ margin-bottom:18px;
+}
+h2{color:#c4b5fd}
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ border:1px solid #555;
+ border-radius:9px;
+ background:#101326;
+ color:white;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#8b5cf6;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:10px;
+ cursor:pointer;
+}
+button:hover{background:#7041d5}
+.result{
+ background:#30385d;
+ padding:15px;
+ border-radius:10px;
+ margin-top:12px;
+ white-space:pre-wrap;
+}
+.small{color:#cbd5e1;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 AI Cartoon Maker</h1>
+<p>Create Amazing Cartoon Stories!</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>✨ Create Your Cartoon</h2>
+<label>Cartoon Story Idea</label>
+<textarea id="story" rows="4"
+placeholder="Write your cartoon story here..."></textarea>
+
+<label>Character Name</label>
+<input id="character"
+placeholder="Example: Funny Monkey">
+
+<label>Animation Style</label>
+<select id="style">
+<option>3D Cartoon</option>
+<option>2D Cartoon</option>
+<option>Disney-style inspired original animation</option>
+<option>Anime Cartoon</option>
+</select>
+
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+<option>3 Minutes</option>
+</select>
+
+<label>Scene Duration</label>
+<select id="scene">
+<option>5 Seconds</option>
+<option>10 Seconds</option>
+<option>15 Seconds</option>
+</select>
+
+<button onclick="createStory()">🚀 Create Cartoon Plan</button>
+<div id="output" class="result">
+Your cartoon plan will appear here.
+</div>
+</div>
+
+<div class="card">
+<h2>🎨 Cartoon Features</h2>
+<p>✅ Cartoon Story Creator</p>
+<p>✅ Character Details</p>
+<p>✅ Scene-by-Scene Planning</p>
+<p>✅ Animation Style Selection</p>
+<p>✅ Video Duration Settings</p>
+<p>🔜 AI Image and Video Generation</p>
+</div>
+
+</div>
+
+<script>
+function createStory(){
+ const story=document.getElementById("story").value;
+ const character=document.getElementById("character").value;
+ const style=document.getElementById("style").value;
+ const duration=document.getElementById("duration").value;
+ const scene=document.getElementById("scene").value;
+
+ if(!story.trim() || !character.trim()){
+  alert("Please enter story and character name!");
+  return;
+ }
+
+ const output=
+ "🎬 CARTOON PROJECT\n\n"+
+ "Story: "+story+"\n\n"+
+ "Main Character: "+character+"\n\n"+
+ "Animation Style: "+style+"\n\n"+
+ "Video Duration: "+duration+"\n\n"+
+ "Each Scene: "+scene+"\n\n"+
+ "Create consistent characters, colorful backgrounds, "+
+ "and funny animated scenes.\n\n"+
+ "Your cartoon plan is ready!";
+
+ document.getElementById("output").textContent=output;
+}
+</script>
+
+</body>
+</html>
+
